@@ -12,8 +12,9 @@ Public specification, Homebrew cask and standalone Claude Code cloud hooks for
 ## Downloads
 
 Install the **Tally desktop app**. It includes the hooks and sets them up for
-Claude Code, Codex and Cursor; there's nothing else to install. Linux has no
-desktop app yet and uses the integration installer below.
+Claude Code, Codex and Cursor; there's nothing else to install. Linux gets the
+desktop app with the next desktop release (`tally-desktop-linux-x86_64.tar.gz`);
+until then it uses the integration installer below.
 
 Tally 0.1.21 is available for macOS and Linux. Windows remains on its previous release.
 Generate an Agent API key in the dashboard before connecting your agents.
@@ -33,8 +34,10 @@ The macOS apps and disk images are signed and notarized. Open the DMG, drag Tall
 to Applications, then open it. On Windows, extract the ZIP and run
 `Tally/tally-desktop.exe`, keeping `tally-hook.exe` beside it. Windows binaries
 are unsigned and may require administrator approval on managed devices.
-Linux uses the integration installer: run `chmod +x tally-linux-x86_64`, then
-`./tally-linux-x86_64`. Install the downloaded wheel with
+Until the Linux desktop app is released, Linux uses the integration installer:
+run `chmod +x tally-linux-x86_64`, then `./tally-linux-x86_64`. From the next
+desktop release, extract `tally-desktop-linux-x86_64.tar.gz` and run
+`Tally/tally-desktop`, keeping `tally-hook` beside it. Install the downloaded wheel with
 `python -m pip install ~/Downloads/tally_langgraph-0.1.3-py3-none-any.whl`.
 
 App and hook updates are offered in the desktop app's Settings on macOS. Windows
