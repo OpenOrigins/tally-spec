@@ -40,6 +40,12 @@ Linux uses the integration installer: run `chmod +x tally-linux-x86_64`, then
 App and hook updates are offered in the desktop app's Settings on macOS. Windows
 in-app updates are not yet available.
 
+From the next desktop release, the hooks come only with the app: there are no
+separate hook updates. When Tally starts after an update, or after a newer
+version is installed over it, it updates the hooks of every connected agent to
+the ones it ships with, keeping each agent's connection. Nothing needs to be
+reconnected or repaired.
+
 After connecting your agents, restart the selected client. Codex users
 must install Codex CLI first, review the OpenOrigins Tally hooks in the CLI and
 trust them before reopening Codex Desktop. See the public
