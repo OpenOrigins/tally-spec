@@ -7,48 +7,48 @@ Public specification, Homebrew cask and standalone Claude Code cloud hooks for
 - [Cloud hook setup](claude/cloud_hooks/cloud_hook_installation.md) — the separate
   HTTP-hook option for supported Claude Code cloud sessions.
 - [OpenOrigins dashboard](https://dashboard.openorigins.com/) — create an account,
-  generate an Agent API key and download the native installer for your platform.
+  generate an Agent API key and download the Tally desktop app.
 
 ## Downloads
 
-Tally 0.1.21 is available for macOS and Linux. Windows remains on its previous release.
-Generate an Agent API key in the dashboard before connecting your agents.
+Install **Tally Desktop 0.1.22** to connect Claude Code, Codex and Cursor.
+Sign in to OpenOrigins from Tally to use the Agent API key on your account.
 
 | Platform | Download |
 | --- | --- |
-| macOS desktop, Apple Silicon | [tally-desktop-macos-arm64.dmg](https://cdn.openorigins.com/releases/desktop-v0.1.21/tally-desktop-macos-arm64.dmg) |
-| macOS desktop, Intel | [tally-desktop-macos-x86_64.dmg](https://cdn.openorigins.com/releases/desktop-v0.1.21/tally-desktop-macos-x86_64.dmg) |
-| Windows desktop, x64 | [tally-desktop-windows-x86_64.zip](https://cdn.openorigins.com/releases/desktop-v0.1.20/tally-desktop-windows-x86_64.zip) |
-| Linux integration installer, x64 | [tally-linux-x86_64](https://cdn.openorigins.com/releases/v0.1.21/tally-linux-x86_64) |
+| macOS Desktop, Apple silicon | [tally-desktop-macos-arm64.dmg](https://cdn.openorigins.com/releases/desktop-v0.1.22/tally-desktop-macos-arm64.dmg) |
+| macOS Desktop, Intel | [tally-desktop-macos-x86_64.dmg](https://cdn.openorigins.com/releases/desktop-v0.1.22/tally-desktop-macos-x86_64.dmg) |
+| Windows Desktop, x64 | [tally-desktop-windows-x86_64-setup.exe](https://cdn.openorigins.com/releases/desktop-v0.1.22/tally-desktop-windows-x86_64-setup.exe) |
+| Windows portable, x64 | [tally-desktop-windows-x86_64.zip](https://cdn.openorigins.com/releases/desktop-v0.1.22/tally-desktop-windows-x86_64.zip) |
+| Linux Desktop, x64 | [tally-desktop-linux-x86_64.tar.gz](https://cdn.openorigins.com/releases/desktop-v0.1.22/tally-desktop-linux-x86_64.tar.gz) |
 | Python / LangGraph | [tally_langgraph-0.1.3-py3-none-any.whl](https://cdn.openorigins.com/releases/v0.1.21/tally_langgraph-0.1.3-py3-none-any.whl) |
 | Claude Code cloud sessions | [tally-claude-cloud-hooks.zip](https://cdn.openorigins.com/releases/v0.1.21/tally-claude-cloud-hooks.zip) |
 
-Verify the 0.1.21 downloads against the [desktop](https://cdn.openorigins.com/releases/desktop-v0.1.21/SHA256SUMS) or [integration](https://cdn.openorigins.com/releases/v0.1.21/SHA256SUMS) checksums.
-For Windows, use the [Desktop 0.1.20](https://cdn.openorigins.com/releases/desktop-v0.1.20/SHA256SUMS) or [integration 0.1.19](https://cdn.openorigins.com/releases/v0.1.19/SHA256SUMS) checksums.
-The macOS apps and disk images are signed and notarized. Open the DMG, drag Tally
-to Applications, then open it. On Windows, extract the ZIP and run
-`Tally/tally-desktop.exe`, keeping `tally-hook.exe` beside it. Windows binaries
-are unsigned and may require administrator approval on managed devices.
-Linux uses the integration installer: run `chmod +x tally-linux-x86_64`, then
-`./tally-linux-x86_64`. Install the downloaded wheel with
-`python -m pip install ~/Downloads/tally_langgraph-0.1.3-py3-none-any.whl`.
+Verify downloads with the [Desktop checksums](https://cdn.openorigins.com/releases/desktop-v0.1.22/SHA256SUMS)
+or the [integration checksums](https://cdn.openorigins.com/releases/v0.1.21/SHA256SUMS).
 
-### Separate integration installers
+On macOS, open the signed and notarized DMG and drag Tally to Applications. Use
+Settings to update a running Desktop installation. On Windows, run the signed
+Setup EXE. Setup closes the official running portable app, installs and restarts
+Tally while keeping your settings, agent connections and journal. To use the
+portable ZIP, keep both EXEs in the same folder. Use Setup for a running upgrade.
 
-The [macOS Apple Silicon](https://cdn.openorigins.com/releases/v0.1.21/tally-macos-arm64.dmg),
-[macOS Intel](https://cdn.openorigins.com/releases/v0.1.21/tally-macos-x86_64.dmg) and
-[Windows EXE](https://cdn.openorigins.com/releases/v0.1.19/tally-windows-x86_64.exe)
-installers remain available for installing hooks without the resident app.
-Homebrew below installs this separate integration installer; use the desktop
-DMG above for the resident app. macOS app updates and hook updates are offered
-separately in desktop Settings. Windows in-app updates are not yet available.
+On Linux, extract the tarball and run `Tally/tally-desktop`, keeping
+`tally-hook` beside it. Linux Desktop requires glibc 2.35 and WebKitGTK 4.1.
+It is unsigned. Use the release page for Windows and Linux updates.
 
-After installing the native hooks, restart the selected client. Codex users
+Tally refreshes the hooks for connected agents on startup with the helper
+bundled with the app. The standalone Linux installer remains in the
+[0.1.21 integration release](https://github.com/OpenOrigins/tally-spec/releases/tag/v0.1.21).
+
+After connecting your agents, restart the selected client. Codex users
 must install Codex CLI first, review the OpenOrigins Tally hooks in the CLI and
 trust them before reopening Codex Desktop. See the public
 [setup guide](https://openorigins.gitbook.io/v1/tally/setup#step-6-connect-your-client).
 
 ## Homebrew on macOS
+
+Homebrew installs the Tally desktop app and its bundled hooks on macOS.
 
 ```sh
 brew tap openorigins/tally https://github.com/OpenOrigins/tally-spec
@@ -56,9 +56,10 @@ brew install --cask openorigins/tally/tally
 ```
 
 The cask records the release version and separate SHA-256 checksums for Apple
-Silicon and Intel installers. Updates are published only after verifying the
-release files. Run `brew update` and `brew upgrade --cask openorigins/tally/tally`
-to update an installation.
+Silicon and Intel. Updates are published only after verifying the release
+files. Run `brew update` and `brew upgrade --cask openorigins/tally/tally` to
+update an installation. The upgrade from the 0.1.21 cask replaces the integration installer with
+the desktop app.
 
 If you already tapped the old Tally source repository, replace the tap checkout.
 This keeps the installed app; save any local edits to the old tap first.
@@ -93,7 +94,7 @@ in deployments. Undelivered records stay in its local SQLite outbox for retry.
 The files under `claude/cloud_hooks/` are a separate integration for
 single-repository cloud sessions outside Claude Projects. Follow their setup
 guide before enabling them. The direct HTTP option does not report token counts
-or keep a local delivery queue; use the native installer for local token capture.
+or keep a local delivery queue; use the desktop app for local token capture.
 
 `settings.local.json` is an empty template. Keep API keys outside version control.
 
